@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+RUN pip install --no-cache-dir kafka-python
+
+# Copy producer script
+COPY producer.py .
+
+# Run producer in continuous mode (every 60 seconds)
+CMD ["python", "producer.py", "--continuous", "60"]

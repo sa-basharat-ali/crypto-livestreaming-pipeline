@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+RUN pip install --no-cache-dir \
+    confluent-kafka==2.3.0 \
+    pyiceberg[s3fs,pyarrow]==0.6.1 \
+    pyarrow>=14.0.0 \
+    pandas
+
+# Copy writer script
+COPY iceberg_writer.py .
+
+# Run the writer directly (confluent-kafka handles connection retry internally)
+CMD ["python", "-u", "iceberg_writer.py", "--batch-size", "5", "--batch-timeout", "10"]
